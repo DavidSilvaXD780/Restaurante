@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Contacto{% endblock %}
+{% block content %}
+<div class="card card-centered" style="margin-bottom: 40px; text-align: center;">
+    <h2>¡Ponte en Contacto con Nosotros!</h2>
+    <p>¿Tienes dudas, deseas reservar para un evento o prefieres hacer tu orden directamente? El Buen Sabor está listo para atenderte a través de todos nuestros canales.</p>
+</div>
+
+<div class="contact-grid">
+    <!-- Columna 1: Información directa y WhatsApp -->
+    <div class="card" style="display: flex; flex-direction: column; gap: 20px;">
+        <h2>Canales de Atención</h2>
+        <p>Escríbenos directamente o visítanos en nuestro local para disfrutar de las mejores delicias tradicionales colombianas.</p>
+        
+        <div style="border-top: 1.5px solid var(--border); padding-top: 20px; display: flex; flex-direction: column; gap: 15px;">
+            <div>
+                <strong style="color: var(--primary); display: block; margin-bottom: 3px;"><i class="fas fa-map-marker-alt"></i> Dirección Física:</strong>
+                <span style="color: var(--text-muted);">Calle Principal del Sabor #10-25, Bogotá, Colombia</span>
+            </div>
+            
+            <div>
+                <strong style="color: var(--primary); display: block; margin-bottom: 3px;"><i class="fas fa-phone"></i> Teléfono de Contacto:</strong>
+                <span style="color: var(--text-muted);">+57 (601) 345-6789</span>
+            </div>
+            
+            <div>
+                <strong style="color: var(--primary); display: block; margin-bottom: 3px;"><i class="fas fa-clock"></i> Horarios de Servicio:</strong>
+                <span style="color: var(--text-muted); display: block;">Lunes a Sábado: 11:00 AM - 9:00 PM</span>
+                <span style="color: var(--text-muted); display: block;">Domingos y Festivos: 11:00 AM - 6:00 PM</span>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 10px;">
+            <a href="https://wa.me/573197237912" target="_blank" class="badge-whatsapp">
+                <!-- Ícono sutil de WhatsApp -->
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" style="display: inline-block; vertical-align: middle;">
+                    <path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984a9.96 9.96 0 001.333 4.982L2 22l5.233-1.371a9.95 9.95 0 004.777 1.22c5.508 0 9.99-4.479 9.991-9.986.002-2.667-1.033-5.176-2.919-7.065C17.199 2.909 14.69 2.002 12.012 2zm5.727 14.047c-.246.697-1.218 1.282-1.68 1.332-.463.048-.912.226-2.966-.582-2.628-1.035-4.288-3.733-4.419-3.908-.13-.175-1.06-1.409-1.06-2.684 0-1.275.649-1.902.909-2.164.26-.263.579-.328.773-.328.194 0 .389.002.557.01.175.008.414-.065.649.508.24.587.82 2.001.891 2.146.071.146.12.316.02.509-.1.194-.15.316-.296.488-.146.173-.306.385-.438.516-.146.146-.3.305-.129.598.172.293.766 1.261 1.644 2.044.877.78 1.619 1.021 1.912 1.168.293.146.463.123.639-.082.176-.205.749-.877.949-1.17.2-.294.4-.246.674-.146.275.1.1.2.1 2.2.308 1.348-.12 1.488-.236 1.78zm.05-10.375c.002.002 0 0 0 0z"/>
+                </svg>
+                Chatea con Nosotros
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

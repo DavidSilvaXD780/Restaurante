@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Editar Proveedor - El Buen Sabor{% endblock %}
+{% block content %}
+<div class="card col-md-6 mx-auto mt-5" style="max-width: 500px; margin: 0 auto;">
+    <h2>Editar Proveedor</h2>
+    <form method="POST" class="form-flex">
+        <div class="form-group">
+            <label>Nombre del Proveedor</label>
+            <input type="text" name="nombre" value="{{ proveedores.nombre }}" placeholder="Ingrese nombre del proveedor" required>
+        </div>
+
+        <div class="form-group">
+            <label>Producto Relacionado</label>
+            <select name="producto" required>
+                <option value="">-- Seleccionar Producto --</option>
+                {% set products = ["Tamal", "Ajiaco", "Sancocho", "Bandeja Paisa", "Arroz con Pollo", "Chuleta Valluna", "Chuleta a la Plancha", "Bandeja con Pollo", "Hamburguesa", "Salchipapa"] %}
+                {% for prod in products %}
+                <option value="{{ prod }}" {% if proveedores.producto == prod %}selected{% endif %}>{{ prod }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Precio de Servicio (COP)</label>
+            <input type="number" name="precio" value="{{ proveedores.precio }}" placeholder="Precio de servicio" required>
+        </div>
+
+        <button type="submit" style="margin-top: 10px;">Actualizar Proveedor</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Nuestros Servicios{% endblock %}
+{% block content %}
+<div class="card card-centered" style="margin-bottom: 40px; text-align: center;">
+    <h2>Nuestros Servicios de Calidad</h2>
+    <p>En El Buen Sabor no solo preparamos comida tradicional, sino que brindamos una experiencia completa diseñada para satisfacer tus antojos con la mejor atención.</p>
+</div>
+
+<main class="services-grid">
+    <!-- Servicio 1: Pedidos en Línea -->
+    <section class="card" style="display: flex; flex-direction: column; justify-content: space-between; align-items: center; min-height: 280px;">
+        <div style="text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: 15px; color: var(--secondary);"><i class="fas fa-box-open"></i></div>
+            <h2 style="font-size: 1.4rem; margin-bottom: 10px;">Pedidos en Línea</h2>
+            <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 0;">Realiza tu orden desde cualquier dispositivo móvil o computadora. Nuestro sistema procesará tu orden de forma inmediata.</p>
+        </div>
+        <a href="/" class="btn btn-secondary" style="margin-top: 20px; width: 100%;">
+            Ir a Pedidos
+        </a>
+    </section>
+
+    <!-- Servicio 2: Carta Tradicional -->
+    <section class="card" style="display: flex; flex-direction: column; justify-content: space-between; align-items: center; min-height: 280px;">
+        <div style="text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: 15px; color: var(--secondary);"><i class="fas fa-bowl-food"></i></div>
+            <h2 style="font-size: 1.4rem; margin-bottom: 10px;">Carta de Platos</h2>
+            <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 0;">Disfruta de una variada selección de 10 comidas colombianas auténticas, elaboradas con ingredientes frescos de la mejor calidad.</p>
+        </div>
+        <a href="/platos" class="btn btn-secondary" style="margin-top: 20px; width: 100%;">
+            Ver la Carta
+        </a>
+    </section>
+
+    <!-- Servicio 3: Asesoría y Eventos -->
+    <section class="card" style="display: flex; flex-direction: column; justify-content: space-between; align-items: center; min-height: 280px;">
+        <div style="text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: 15px; color: var(--secondary);"><i class="fas fa-headset"></i></div>
+            <h2 style="font-size: 1.4rem; margin-bottom: 10px;">Atención Especializada</h2>
+            <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 0;">¿Planeas un evento o necesitas asesoría con catering de comida típica? Brindamos apoyo directo en todas tus celebraciones familiares.</p>
+        </div>
+        <a href="/contacto" class="btn btn-secondary" style="margin-top: 20px; width: 100%;">
+            Contactar Asesor
+        </a>
+    </section>
+</main>
+{% endblock %}

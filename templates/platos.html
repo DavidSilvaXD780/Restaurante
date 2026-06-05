@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+{% block title %}Nuestra Carta - El Buen Sabor{% endblock %}
+{% block content %}
+
+{% if session.get('rol') == 'admin' %}
+    <!-- Formulario exclusivo de Administración de Platos -->
+    {% if edit_dish %}
+    <div class="card" style="margin-bottom: 25px;">
+        <h2><i class="fas fa-edit" style="color: var(--secondary); margin-right: 8px;"></i>Editar Plato</h2>
+        <form method="POST" action="/editarPlato/{{ edit_dish.id }}" class="form-flex">
+            <div class="form-group">
+                <label>Nombre del Plato</label>
+                <input type="text" name="nombre_plato" value="{{ edit_dish.name }}" placeholder="Ingrese el nombre del plato" required>
+            </div>
+
+            <div class="form-group">
+                <label>Precio (COP)</label>
+                <input type="number" name="precio" value="{{ edit_dish.price }}" placeholder="Precio en pesos colombianos" required>
+            </div>
+
+            <div style="display: flex; gap: 10px; margin-top: 10px;">
+                <button type="submit">Actualizar Plato</button>
+                <a href="/platos" class="btn btn-secondary" style="display: inline-flex; align-items: center; justify-content: center; height: 44px; text-decoration: none;">Cancelar</a>
+            </div>
+        </form>
+    </div>
+    {% else %}
+    <div class="card" style="margin-bottom: 25px;">
+        <h2><i class="fas fa-plus-circle" style="color: var(--secondary); margin-right: 8px;"></i>Registrar Nuevo Plato</h2>
+        <form method="POST" action="/crearPlato" class="form-flex">
+            <div class="form-group">
+                <label>Nombre del Plato</label>
+                <input type="text" name="nombre_plato" placeholder="Ingrese el nombre del plato" required>
+            </div>
+
+            <div class="form-group">
+                <label>Precio (COP)</label>
+                <input type="number" name="precio" placeholder="Precio en pesos colombianos" required>
+            </div>
+
+            <button type="submit" style="margin-top: 10px;">Guardar Plato</button>
+        </form>
+    </div>
+    {% endif %}
+{% endif %}
+
+<section class="card card-centered">
+    <h2>Nuestra Carta Tradicional</h2>
+    <p style="margin-bottom: 20px;">Disfruta del auténtico sabor de la cocina colombiana. Ingredientes frescos, recetas tradicionales y el amor del hogar en cada plato. Selecciona tu favorito y ordénalo en segundos.</p>
+    
+    <div class="table-container">
+        <table class="modern-table">
+            <thead>
+                <tr>
+                    <th>Plato Tradicional</th>
+                    <th style="text-align: right;">Precio (COP)</th>
+                    {% if session.get('rol') == 'admin' %}
+                    <th style="text-align: center;">Acciones</th>
+                    {% endif %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for dish in dishes %}
+                <tr>
+                    <td style="font-weight: 600;">
+                        <i class="fas fa-utensils" style="margin-right: 8px; color: var(--secondary);"></i>
+                        {{ dish.name }}
+                    </td>
+                    <td style="text-align: right; font-family: monospace; font-weight: 700; color: var(--primary); font-size: 1.05rem;">
+                        ${{ "{:,.0f}".format(dish.price) }}
+                    </td>
+                    {% if session.get('rol') == 'admin' %}
+                    <td style="text-align: center;">
+                        <a href="/platos?edit={{ dish.id }}" class="btn-action btn-edit">
+                            <i class="fas fa-edit"></i> Editar
+                        </a>
+                        <a href="/eliminarPlato/{{ dish.id }}" class="btn-action btn-delete" onclick="return confirm('¿Estás seguro de que deseas eliminar este plato?');">
+                            <i class="fas fa-trash"></i> Eliminar
+                        </a>
+                    </td>
+                    {% endif %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<style>
+.btn-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    margin: 0 4px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.btn-edit {
+    background-color: #3b82f6;
+    color: white;
+}
+
+.btn-edit:hover {
+    background-color: #2563eb;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.btn-delete {
+    background-color: #ef4444;
+    color: white;
+}
+
+.btn-delete:hover {
+    background-color: #dc2626;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+@media (max-width: 768px) {
+    .btn-action {
+        padding: 6px 10px;
+        font-size: 0.75rem;
+        margin: 2px;
+    }
+    
+    .btn-action i {
+        display: none;
+    }
+}
+</style>
+{% endblock %}
