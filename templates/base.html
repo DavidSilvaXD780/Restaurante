@@ -332,7 +332,7 @@ li:last-child {
                 <i class="fas fa-user-circle"></i> {{ session['nombre'] }} 
                 <span style="font-size: 0.7rem; text-transform: uppercase; padding: 2px 6px; background: rgba(0,0,0,0.24); border-radius: 4px; font-weight: 700; letter-spacing: 0.5px;">{{ session['rol'] }}</span>
             </span>
-            <a class="btn-logout" href="{{ url_for('logout') }}"><i class="fas fa-sign-out-alt"></i> Cerrar sesión</a>
+            <a class="btn-logout" href="{{ url_for('paginas.logout') }}"><i class="fas fa-sign-out-alt"></i> Cerrar sesión</a>
         </div>
         {% endif %}
     </header>

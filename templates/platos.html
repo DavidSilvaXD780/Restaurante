@@ -7,7 +7,7 @@
     {% if edit_dish %}
     <div class="card" style="margin-bottom: 25px;">
         <h2><i class="fas fa-edit" style="color: var(--secondary); margin-right: 8px;"></i>Editar Plato</h2>
-        <form method="POST" action="/editarPlato/{{ edit_dish.id }}" class="form-flex">
+        <form method="POST" action="{{ url_for('paginas.editar_plato', plato_id=edit_dish.id) }}" class="form-flex">
             <div class="form-group">
                 <label>Nombre del Plato</label>
                 <input type="text" name="nombre_plato" value="{{ edit_dish.name }}" placeholder="Ingrese el nombre del plato" required>
@@ -20,14 +20,14 @@
 
             <div style="display: flex; gap: 10px; margin-top: 10px;">
                 <button type="submit">Actualizar Plato</button>
-                <a href="/platos" class="btn btn-secondary" style="display: inline-flex; align-items: center; justify-content: center; height: 44px; text-decoration: none;">Cancelar</a>
+                <a href="{{ url_for('paginas.platos') }}" class="btn btn-secondary" style="display: inline-flex; align-items: center; justify-content: center; height: 44px; text-decoration: none;">Cancelar</a>
             </div>
         </form>
     </div>
     {% else %}
     <div class="card" style="margin-bottom: 25px;">
         <h2><i class="fas fa-plus-circle" style="color: var(--secondary); margin-right: 8px;"></i>Registrar Nuevo Plato</h2>
-        <form method="POST" action="/crearPlato" class="form-flex">
+        <form method="POST" action="{{ url_for('paginas.crear_plato') }}" class="form-flex">
             <div class="form-group">
                 <label>Nombre del Plato</label>
                 <input type="text" name="nombre_plato" placeholder="Ingrese el nombre del plato" required>
@@ -71,10 +71,10 @@
                     </td>
                     {% if session.get('rol') == 'admin' %}
                     <td style="text-align: center;">
-                        <a href="/platos?edit={{ dish.id }}" class="btn-action btn-edit">
+                        <a href="{{ url_for('paginas.platos', edit=dish.id) }}" class="btn-action btn-edit">
                             <i class="fas fa-edit"></i> Editar
                         </a>
-                        <a href="/eliminarPlato/{{ dish.id }}" class="btn-action btn-delete" onclick="return confirm('¿Estás seguro de que deseas eliminar este plato?');">
+                        <a href="{{ url_for('paginas.eliminar_plato', plato_id=dish.id) }}" class="btn-action btn-delete" onclick="return confirm('¿Estás seguro de que deseas eliminar este plato?');">
                             <i class="fas fa-trash"></i> Eliminar
                         </a>
                     </td>
