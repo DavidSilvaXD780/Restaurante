@@ -8,7 +8,7 @@
     <form method="POST" action="{{ url_for('paginas.guardar_proveedor') }}" class="form-flex">
         <div class="form-group">
             <label>Nombre del Proveedor</label>
-            <input type="text" name="nombre" placeholder="Ingrese nombre del proveedor" required>
+            <input type="text" name="nombre_proveedor" placeholder="Ingrese nombre del proveedor" required>
         </div>
 
         <div class="form-group">
@@ -33,7 +33,7 @@
             <input type="number" name="precio" placeholder="Ej. 8500" required>
         </div>
 
-        <button type="submit">Guardar Proveedor</button>
+        <button type="submit" name="guardar-proveedor">Guardar Proveedor</button>
     </form>
 </div>
 {% endif %}
@@ -64,10 +64,10 @@
                     </td>
                     {% if session.get('rol') == 'admin' %}
                     <td style="text-align: center;">
-                        <a href="{{ url_for('paginas.editar_proveedor', proveedor_id=p.id) }}" class="btn-action btn-edit">
+                        <a href="{{ url_for('paginas.editar_proveedor', proveedor_id=p.id) }}" name="editar-proveedor" class="btn-action btn-edit">
                             <i class="fas fa-edit"></i> Editar
                         </a>
-                        <a href="{{ url_for('paginas.eliminar_proveedor', proveedor_id=p.id) }}" class="btn-action btn-delete" onclick="return confirm('¿Estás seguro de que deseas eliminar este proveedor?');">
+                        <a href="{{ url_for('paginas.eliminar_proveedor', proveedor_id=p.id) }}" name="eliminar-proveedor" class="btn-action btn-delete" onclick="return confirm('¿Estás seguro de que deseas eliminar este proveedor?');">
                             <i class="fas fa-trash"></i> Eliminar
                         </a>
                     </td>

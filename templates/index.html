@@ -25,7 +25,7 @@
             <input type="number" name="cantidad" min="1" placeholder="Cantidad" required>
         </div>
 
-        <button type="submit">Guardar Pedido</button>
+        <button type="submit" name="pedido-submit">Guardar Pedido</button>
     </form>
 </div>
 
@@ -50,10 +50,10 @@
                     <td style="text-align: center;">{{ u.cantidad }}</td>
                     <td style="text-align: center;">
                         {% if session.get('rol') == 'admin' or u.id_usuario == session.get('id_usuario') %}
-                        <a href="/editarPedido/{{ u.id }}" class="btn-action btn-edit">
+                        <a href="/editarPedido/{{ u.id }}" name="editar-pedido" class="btn-action btn-edit">
                             <i class="fas fa-edit"></i> Editar
                         </a>
-                        <a href="/eliminar/{{ u.id }}" class="btn-action btn-delete" onclick="return confirm('¿Estás seguro de que deseas eliminar este pedido?');">
+                        <a href="/eliminar/{{ u.id }}" name="eliminar-pedido" class="btn-action btn-delete" onclick="return confirm('¿Estás seguro de que deseas eliminar este pedido?');">
                             <i class="fas fa-trash"></i> Eliminar
                         </a>
                         {% else %}

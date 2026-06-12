@@ -359,7 +359,7 @@ def eliminar_plato(plato_id):
 def guardar_proveedor():
     from app import get_conexion_db
     
-    nombre = request.form.get('nombre')
+    nombre = request.form.get('nombre_proveedor')
     producto = request.form.get('producto')
     precio = request.form.get('precio')
     
@@ -408,9 +408,9 @@ def editar_proveedor(proveedor_id):
         return redirect(url_for('paginas.proveedores'))
     
     if request.method == 'POST':
-        nombre = request.form.get('nombre')
+        nombre = request.form.get('nombre_proveedor')
         producto = request.form.get('producto')
-        precio = request.form.get('precio')
+        precio = request.form.get('precio_proveedor')
         
         if not nombre or not producto or not precio:
             flash('Por favor completa todos los campos.', 'error')
